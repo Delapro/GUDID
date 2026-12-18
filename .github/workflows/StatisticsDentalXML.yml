@@ -22,6 +22,9 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+
       - name: Find latest successful Join run
         id: findrun
         if: ${{ github.event_name == 'workflow_dispatch' }}
